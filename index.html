@@ -865,7 +865,7 @@ footer { font-size: 0.8rem; color: var(--muted); }
   const scorePlayer = new Audio();
   scorePlayer.setAttribute('playsinline', '');
   function stop() { scorePlayer.pause(); $('orig').pause(); }
-  function renderScore() {
+  function renderAudio() {
     const sr = 22050, sec = 60 / state.s.bpm / 4;
     const last = state.events[state.events.length - 1];
     const x = new Float32Array(Math.ceil(((last.pos + last.dur) * sec + 0.5) * sr));
@@ -886,7 +886,7 @@ footer { font-size: 0.8rem; color: var(--muted); }
     if (!state.events.length) return;
     stop();
     if (scorePlayer.src) URL.revokeObjectURL(scorePlayer.src);
-    scorePlayer.src = URL.createObjectURL(new Blob([renderScore()], { type: 'audio/wav' }));
+    scorePlayer.src = URL.createObjectURL(new Blob([renderAudio()], { type: 'audio/wav' }));
     scorePlayer.play().catch(() => setStatus("Playback was blocked. Tap Play score again.", true));
   });
   $('stop').addEventListener('click', stop);
